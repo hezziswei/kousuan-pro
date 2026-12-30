@@ -1,0 +1,13 @@
+name = "kousuan-pro"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kousuan_db"
+database_id = "你的_D1_DATABASE_ID"
