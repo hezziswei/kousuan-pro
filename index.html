@@ -167,34 +167,16 @@
     .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
     .stat-card .k { font-size: 11px; color: var(--muted); }
     .stat-card .v { font-size: 18px; font-weight: 800; margin-top: 2px; }
-    .charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    .chart-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-    .chart-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th, td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: left; vertical-align: top; }
-    th { background: #f8fafc; font-weight: 700; position: sticky; top: 0; }
-    .row-ok { background: #f0fdf4; color: #166534; }
-    .row-err { background: #fef2f2; color: #991b1b; }
-    .row-corr { background: #fffbeb; color: #92400e; }
-    .pill-ok { background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 999px; font-weight: 700; font-size: 11px; }
-    .pill-err { background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 999px; font-weight: 700; font-size: 11px; }
-    .pill-corr { background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 999px; font-weight: 700; font-size: 11px; }
-    .pill-mem { background: #dbeafe; color: #1d4ed8; padding: 2px 6px; border-radius: 999px; font-weight: 700; font-size: 11px; }
-    .attempt-log { font-size: 11px; line-height: 1.5; color: #334155; }
-    .attempt-chip { display: inline-block; padding: 1px 6px; border-radius: 6px; margin: 1px 3px 1px 0; font-weight: 600; }
-    .attempt-chip.ok { background: #dcfce7; color: #166534; }
-    .attempt-chip.err { background: #fee2e2; color: #991b1b; }
-    .wrong-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 10px 6px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { background: #f8fafc; font-weight: 700; }
+    .wrong-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 6px; border-bottom: 1px solid var(--border); font-size: 13px; }
     .notice { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 10px; font-size: 12px; color: var(--muted); border-radius: 0 8px 8px 0; margin-bottom: 10px; }
     .form-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .input { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; width: 100%; }
     .btn-primary { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn-warn { background: #d97706; color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .big-score-hero { text-align: center; background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border: 2px solid #14b8a6; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .big-score-num { font-size: 52px; font-weight: 900; color: #0f766e; line-height: 1.1; }
     @media (max-width: 680px) {
       .stat-summary { grid-template-columns: repeat(2, 1fr); }
-      .charts-grid { grid-template-columns: 1fr; }
       .mode-row { grid-template-columns: repeat(3, 1fr); }
       .mode-row.four { grid-template-columns: repeat(2, 1fr); }
     }
@@ -383,35 +365,28 @@
       6: "熟练", 7: "挑战", 8: "强化", 9: "高阶", 10: "极限"
     };
 
-    function toKoujue(a, b) {
-      const x = Math.min(a, b), y = Math.max(a, b), p = x * y;
-      const pStr = p < 10 ? "得" + CN[p] : (Math.floor(p/10) === 1 ? "十" : CN[Math.floor(p/10)] + "十") + (p%10 ? CN[p%10] : "");
-      return CN[x] + CN[y] + pStr;
-    }
-    function randInt(min, max) { return Math.floor(Math.random() * (Math.floor(max) - Math.ceil(min) + 1)) + Math.ceil(min); }
-    function todayStr(d = new Date()) {
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    }
-    function fmtTimeOnly(ts) {
-      const d = new Date(ts || Date.now());
-      return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}`;
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (Math.floor(max) - Math.ceil(min) + 1)) + Math.ceil(min);
     }
     function fmtSec(sec) {
       const s = Math.max(0, Math.floor(sec));
       return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    }
+    function toKoujue(a, b) {
+      const x = Math.min(a, b), y = Math.max(a, b), p = x * y;
+      const pStr = p < 10 ? "得" + CN[p] : (Math.floor(p/10) === 1 ? "十" : CN[Math.floor(p/10)] + "十") + (p%10 ? CN[p%10] : "");
+      return CN[x] + CN[y] + pStr;
     }
 
     const state = {
       mode: "mul", difficulty: 4, mulSet: new Set([2,3,4,5,6,7,8,9]),
       excludeOneMul: true, mulOrder: "rand", seqIdx: 0,
       sound: true, keySound: true, tickSound: true, volumePct: 150,
-      configuredSec: 300, sessionActive: false, collapsed: false,
+      configuredSec: 300, remainingSec: 300, elapsedSec: 0,
+      sessionActive: false, collapsed: false, wrongExamMode: false,
       sessionDone: 0, sessionOk: 0, sessionErrCount: 0, sessionStartMs: Date.now(),
-      streak: 0, tries: 0, current: null, currentStartedMs: Date.now(), currentAttempts: [],
-      questionHistory: [],
-      wrongBank: [],
-      records: [],
-      account: null,
+      streak: 0, current: null, answerInput: "", questionHistory: [],
+      wrongBank: [], records: [], account: null,
       syncConfig: { endpoint: "/api/sync", accountId: "default", token: "", autoSync: true, lastSyncAt: "", lastError: "" }
     };
 
@@ -438,59 +413,42 @@
       } catch (e) {}
     }
     loadSaved();
+    state.remainingSec = state.configuredSec;
 
     function buildSnapshotPayload() {
       return {
-        version: VERSION,
-        updatedAt: Date.now(),
-        difficulty: state.difficulty,
-        mulSet: Array.from(state.mulSet),
-        excludeOneMul: state.excludeOneMul,
-        mulOrder: state.mulOrder,
-        sound: state.sound,
-        keySound: state.keySound,
-        tickSound: state.tickSound,
-        volumePct: state.volumePct,
-        configuredSec: state.configuredSec,
-        collapsed: state.collapsed,
-        wrongBank: state.wrongBank,
-        records: state.records,
-        account: state.account,
+        version: VERSION, updatedAt: Date.now(), difficulty: state.difficulty,
+        mulSet: Array.from(state.mulSet), excludeOneMul: state.excludeOneMul, mulOrder: state.mulOrder,
+        sound: state.sound, keySound: state.keySound, tickSound: state.tickSound, volumePct: state.volumePct,
+        configuredSec: state.configuredSec, collapsed: state.collapsed,
+        wrongBank: state.wrongBank, records: state.records, account: state.account,
         syncConfig: {
-          endpoint: state.syncConfig.endpoint,
-          accountId: state.syncConfig.accountId,
-          autoSync: state.syncConfig.autoSync,
-          lastSyncAt: state.syncConfig.lastSyncAt
+          endpoint: state.syncConfig.endpoint, accountId: state.syncConfig.accountId,
+          autoSync: state.syncConfig.autoSync, lastSyncAt: state.syncConfig.lastSyncAt
         }
       };
     }
 
     function saveAll(triggerCloud = true) {
-      const fullStore = {
-        ...buildSnapshotPayload(),
-        syncConfig: state.syncConfig
-      };
+      const fullStore = { ...buildSnapshotPayload(), syncConfig: state.syncConfig };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(fullStore));
       refreshAccountHeader();
       refreshWrongBadges();
-      if (triggerCloud && state.syncConfig.autoSync) {
-        enqueueAndSyncCloud(fullStore);
+      if (triggerCloud && state.syncConfig.autoSync && state.syncConfig.token) {
+        enqueueAndSyncCloud();
       }
     }
 
-    // ---------- Cloud Sync Engine (with Offline Queue + Merge) ----------
     function setSyncPill(kind, text) {
       const pill = document.getElementById("syncPill");
       if (!pill) return;
       pill.className = "sync-pill " + (kind || "");
       pill.textContent = text;
     }
-
     function getQueue() {
       try { return JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]"); } catch { return []; }
     }
     function setQueue(q) { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q)); }
-
     function buildSyncUrl() {
       const ep = (state.syncConfig.endpoint || "/api/sync").trim().replace(/\/+$/, "");
       const acc = encodeURIComponent((state.syncConfig.accountId || "default").trim() || "default");
@@ -498,13 +456,9 @@
     }
 
     let syncDebounceTimer = null;
-    function enqueueAndSyncCloud(snapshot) {
-      if (!state.syncConfig.token) {
-        setSyncPill("", "本地模式");
-        return;
-      }
+    function enqueueAndSyncCloud() {
       const q = getQueue();
-      q.push({ id: "q_" + Date.now(), ts: Date.now(), payload: buildSnapshotPayload() });
+      q.push({ id: "q_" + Date.now(), ts: Date.now() });
       setQueue(q.slice(-20));
       setSyncPill("warn", "待同步");
       if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
@@ -517,7 +471,7 @@
       (localRecs || []).forEach(r => {
         if (!r || !r.id) return;
         const prev = recMap.get(r.id);
-        if (!prev || (r.questions || []).length >= (prev.questions || []).length) recMap.set(r.id, r);
+        if (!prev || (r.total || 0) >= (prev.total || 0)) recMap.set(r.id, r);
       });
       const mergedRecs = Array.from(recMap.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
@@ -530,10 +484,7 @@
         wMap.set(w.expr, {
           ...prev,
           wrongCount: Math.max(prev.wrongCount || 1, w.wrongCount || 1),
-          stage: Math.max(prev.stage || 0, w.stage || 0),
-          fullyRemembered: Boolean(prev.fullyRemembered || w.fullyRemembered),
           mastered: Boolean(prev.mastered || w.mastered),
-          lastWrongAt: Math.max(prev.lastWrongAt || 0, w.lastWrongAt || 0),
           nextReviewAt: Math.max(prev.nextReviewAt || 0, w.nextReviewAt || 0)
         });
       });
@@ -550,20 +501,15 @@
       const url = buildSyncUrl();
       const headers = { "Content-Type": "application/json", "X-Sync-Token": state.syncConfig.token };
       try {
-        // 1. Pull cloud data
         const getRes = await fetch(url, { method: "GET", headers });
         if (!getRes.ok) throw new Error(`HTTP ${getRes.status}`);
         const cloudRaw = await getRes.json();
         if (cloudRaw && typeof cloudRaw === "object") {
-          const { mergedRecs, mergedWrong } = mergeRecordsAndWrong(
-            state.records, cloudRaw.records, state.wrongBank, cloudRaw.wrongBank
-          );
-          state.records = mergedRecs;
-          state.wrongBank = mergedWrong;
+          const merged = mergeRecordsAndWrong(state.records, cloudRaw.records, state.wrongBank, cloudRaw.wrongBank);
+          state.records = merged.mergedRecs;
+          state.wrongBank = merged.mergedWrong;
         }
-        // 2. Push merged snapshot
-        const payload = buildSnapshotPayload();
-        const postRes = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+        const postRes = await fetch(url, { method: "POST", headers, body: JSON.stringify(buildSnapshotPayload()) });
         if (!postRes.ok) throw new Error(`HTTP ${postRes.status}`);
         setQueue([]);
         state.syncConfig.lastSyncAt = new Date().toLocaleString();
@@ -577,21 +523,21 @@
         state.syncConfig.lastError = String(e.message || e);
         saveAll(false);
         setSyncPill("err", "同步失败");
-        if (showAlert) alert("云端同步失败：" + state.syncConfig.lastError + "（数据已安全保存在本地队列，联网后可重试）");
+        if (showAlert) alert("云端同步失败：" + state.syncConfig.lastError);
         return false;
       }
     }
 
-    // ---------- Scoring ----------
     function calcAvgDeductionScore(total, errCount) {
-      if (!total || total <= 0) return { score: 100.0, avgDeduction: 0.0, errorRate: 0.0 };
-      const avgDeduction = 100 / total;
-      const score = Math.max(0, 100 - Math.min(100, avgDeduction * errCount));
-      return { score: Number(score.toFixed(1)), avgDeduction: Number(avgDeduction.toFixed(2)), errorRate: Number(((errCount / total) * 100).toFixed(1)) };
+      if (!total || total <= 0) return { score: 100.0 };
+      const score = Math.max(0, 100 - Math.min(100, (100 / total) * errCount));
+      return { score: Number(score.toFixed(1)) };
     }
 
-    // ---------- Audio ----------
+    // ---------- Audio (Keys, Submit, Tick, Countdown) ----------
     let audioCtx = null;
+    let lastTimerSoundKey = "";
+
     function playTone(freq, duration, type = "sine", baseGain = 0.14, delay = 0, endFreq = null) {
       if (!state.sound || state.volumePct <= 0) return;
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -599,674 +545,433 @@
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       const startAt = audioCtx.currentTime + delay;
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.connect(g); g.connect(audioCtx.destination);
-      o.type = type; o.frequency.setValueAtTime(freq, startAt);
-      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration);
-      const peak = Math.min(0.8, Math.max(0.0001, baseGain * (state.volumePct / 100) * 2.0));
-      g.gain.setValueAtTime(0.001, startAt);
-      g.gain.linearRampToValueAtTime(peak, startAt + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
-      o.start(startAt); o.stop(startAt + duration + 0.02);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const vol = Math.min(0.4, (baseGain * state.volumePct) / 100);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startAt);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, vol), startAt + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startAt);
+      osc.stop(startAt + duration + 0.02);
     }
-    function playKeySound(k) {
-      if (!state.keySound) return;
-      if (k === "ok") playTone(740, 0.07, "sine", 0.14, 0, 980);
-      else if (k === "clear" || k === "back") playTone(360, 0.06, "triangle", 0.12, 0, 220);
-      else playTone(560, 0.05, "sine", 0.12, 0, 400);
+    function playKeyTone() {
+      if (!state.sound || !state.keySound) return;
+      playTone(620, 0.025, "sine", 0.06);
     }
-    function beep(good) {
-      if (good) { playTone(587.33, 0.1, "sine", 0.16, 0); playTone(880, 0.16, "sine", 0.18, 0.1); }
-      else playTone(230, 0.22, "sawtooth", 0.14, 0, 170);
+    function playOkTone() {
+      playTone(784, 0.08, "triangle", 0.12, 0);
+      playTone(1046, 0.12, "triangle", 0.12, 0.07);
     }
-
-    // ---------- Question Generators ----------
-    function genMul(diff = state.difficulty, opts = {}) {
-      const excludeOne = opts.excludeOne !== undefined ? opts.excludeOne : state.excludeOneMul;
-      const arr = Array.from(state.mulSet).sort((a,b) => a-b);
-      const bCand = excludeOne ? [2,3,4,5,6,7,8,9] : [1,2,3,4,5,6,7,8,9];
-      const safeA = (excludeOne ? arr.filter(x => x !== 1) : arr);
-      const poolA = safeA.length ? safeA : [2,3,4,5,6,7,8,9];
-      let a, b;
-      if (!opts.randomOnly && state.mulOrder === "seq") {
-        const idx = state.seqIdx++ % (poolA.length * bCand.length);
-        a = poolA[Math.floor(idx / bCand.length)]; b = bCand[idx % bCand.length];
-      } else {
-        a = poolA[randInt(0, poolA.length - 1)];
-        b = randInt(excludeOne ? 2 : 1, diff <= 2 ? 6 : 9);
+    function playErrTone() {
+      playTone(260, 0.14, "sawtooth", 0.09, 0, 190);
+    }
+    function playTickTone() {
+      if (!state.sound || !state.tickSound) return;
+      playTone(760, 0.03, "triangle", 0.08);
+    }
+    function playCountdownTone(secondsLeft) {
+      if (!state.sound || !state.tickSound) return;
+      if (secondsLeft <= 0) {
+        playTone(520, 0.14, "sine", 0.14, 0);
+        playTone(390, 0.22, "sine", 0.14, 0.15);
+        return;
       }
-      return { tag: "九九乘法口诀", mode: "mul", text: `${a} × ${b} = ?`, ans: a * b, hint: `口诀：${toKoujue(a, b)}` };
+      const urgent = secondsLeft <= 3;
+      playTone(urgent ? 1180 : 980, urgent ? 0.075 : 0.055, "square", urgent ? 0.14 : 0.1);
     }
-    function genRangeAdd(maxVal, diff, modeKey) {
-      const cap = Math.max(8, Math.round(maxVal * (0.35 + diff * 0.065)));
-      const a = randInt(2, Math.max(4, cap - 2)), b = randInt(1, Math.max(2, cap - a));
-      return { tag: `${maxVal}以内加法`, mode: modeKey, text: `${a} + ${b} = ?`, ans: a + b, hint: `${a}+${b}=${a+b}` };
-    }
-    function genRangeSub(maxVal, diff, modeKey) {
-      const cap = Math.max(10, Math.round(maxVal * (0.35 + diff * 0.065)));
-      const a = randInt(Math.max(6, Math.floor(cap*0.35)), cap), b = randInt(1, Math.max(2, a - 1));
-      return { tag: `${maxVal}以内减法`, mode: modeKey, text: `${a} - ${b} = ?`, ans: a - b, hint: `${a}-${b}=${a-b}` };
-    }
-    function genRangeMul(maxProduct, diff, modeKey) {
-      const cap = Math.max(16, Math.round(maxProduct * (0.3 + diff * 0.07)));
-      for (let t = 0; t < 30; t++) {
-        const a = randInt(2, Math.max(3, Math.floor(Math.sqrt(cap)) + 2));
-        const maxB = Math.floor(cap / a);
-        if (maxB >= 2) { const b = randInt(2, maxB); return { tag: `${maxProduct}以内乘法`, mode: modeKey, text: `${a} × ${b} = ?`, ans: a*b, hint: `${a}×${b}=${a*b}` }; }
+    function resetTimerSoundGuard() { lastTimerSoundKey = ""; }
+    function onTimerTickAudio({ isCountdown, secondsLeft, threshold = 5 }) {
+      if (!state.sessionActive || document.hidden) return;
+      const key = `${isCountdown ? "cd" : "up"}:${secondsLeft}`;
+      if (key === lastTimerSoundKey) return;
+      lastTimerSoundKey = key;
+      if (isCountdown) {
+        if (secondsLeft <= threshold) playCountdownTone(secondsLeft);
+        else playTickTone();
+      } else if (secondsLeft >= 0) {
+        playTickTone();
       }
-      return { tag: `${maxProduct}以内乘法`, mode: modeKey, text: "6 × 7 = ?", ans: 42, hint: "6×7=42" };
     }
-    function genRangeDiv(maxDividend, diff, modeKey) {
-      const cap = Math.max(16, Math.round(maxDividend * (0.3 + diff * 0.07)));
-      for (let t = 0; t < 30; t++) {
-        const b = randInt(2, Math.min(12, Math.floor(Math.sqrt(cap)) + 2));
-        const maxQ = Math.floor(cap / b);
-        if (maxQ >= 2) { const q = randInt(2, maxQ); return { tag: `${maxDividend}以内除法`, mode: modeKey, text: `${b*q} ÷ ${b} = ?`, ans: q, hint: `${b}×${q}=${b*q}` }; }
+
+    // ---------- Question Generator ----------
+    function makeQuestion() {
+      if (state.wrongExamMode) {
+        const due = state.wrongBank.filter(w => !w.mastered);
+        if (due.length) {
+          const item = due[randInt(0, due.length - 1)];
+          return { expr: item.expr, ans: item.ans, tag: "错题专项", hint: item.hint || "" };
+        }
+        state.wrongExamMode = false;
       }
-      return { tag: `${maxDividend}以内除法`, mode: modeKey, text: "36 ÷ 6 = ?", ans: 6, hint: "6×6=36" };
-    }
-    function genComplex(diff = state.difficulty) {
-      const b = randInt(2, diff <= 3 ? 6 : 9), c = randInt(2, diff <= 3 ? 6 : 9), a = randInt(1, diff <= 4 ? 20 : 60);
-      return { tag: `复杂混合 · 难度${diff}`, mode: "complex", text: `${a} + ${b} × ${c} = ?`, ans: a + b*c, hint: `先算${b}×${c}=${b*c}` };
-    }
-
-    let wrongQueue = [], wrongQueueIdx = 0, isWrongSession = false;
-    function genOne(m, diff = state.difficulty, opts = {}) {
-      if (!opts.ignoreWrongQueue && isWrongSession) {
-        if (wrongQueueIdx >= wrongQueue.length) return null;
-        const it = wrongQueue[wrongQueueIdx++];
-        return { tag: `错题检测 (${wrongQueueIdx}/${wrongQueue.length})`, mode: it.mode || "complex", text: it.expr + " = ?", ans: it.ans, hint: it.hint, sourceExpr: it.expr };
+      const mode = state.mode;
+      const scale = 0.6 + state.difficulty * 0.14;
+      if (mode === "mul") {
+        const pool = Array.from(state.mulSet).filter(n => !state.excludeOneMul || n > 1);
+        const list = pool.length ? pool : [2,3,4,5,6,7,8,9];
+        const a = state.mulOrder === "seq" ? list[state.seqIdx % list.length] : list[randInt(0, list.length - 1)];
+        const b = state.mulOrder === "seq" ? (Math.floor(state.seqIdx++ / list.length) % 9) + 1 : randInt(state.excludeOneMul ? 2 : 1, 9);
+        return { expr: `${a} × ${b} = ?`, ans: a * b, tag: "九九乘法口诀", hint: toKoujue(a, b) };
       }
-      const map = {
-        mul: () => genMul(diff, opts), add: () => genRangeAdd(20, diff, "add"), sub: () => genRangeSub(20, diff, "sub"),
-        div: () => genRangeDiv(81, diff, "div"), add50: () => genRangeAdd(50, diff, "add50"), sub50: () => genRangeSub(50, diff, "sub50"),
-        mul50: () => genRangeMul(50, diff, "mul50"), div50: () => genRangeDiv(50, diff, "div50"),
-        add100: () => genRangeAdd(100, diff, "add100"), sub100: () => genRangeSub(100, diff, "sub100"),
-        mul100: () => genRangeMul(100, diff, "mul100"), div100: () => genRangeDiv(100, diff, "div100"),
-        complex: () => genComplex(diff)
-      };
-      return (map[m] || map.mul)();
+      if (mode === "div") {
+        const b = randInt(2, 9), c = randInt(2, 9);
+        return { expr: `${b * c} ÷ ${b} = ?`, ans: c, tag: "表内除法", hint: toKoujue(b, c) };
+      }
+      if (mode === "add") {
+        const a = randInt(1, Math.min(18, Math.round(10 * scale))), b = randInt(1, 20 - a);
+        return { expr: `${a} + ${b} = ?`, ans: a + b, tag: "20内加法" };
+      }
+      if (mode === "sub") {
+        const a = randInt(5, 20), b = randInt(1, a);
+        return { expr: `${a} - ${b} = ?`, ans: a - b, tag: "20内减法" };
+      }
+      if (mode === "add50") {
+        const a = randInt(5, 40), b = randInt(1, 50 - a);
+        return { expr: `${a} + ${b} = ?`, ans: a + b, tag: "50内加法" };
+      }
+      if (mode === "sub50") {
+        const a = randInt(15, 50), b = randInt(1, a);
+        return { expr: `${a} - ${b} = ?`, ans: a - b, tag: "50内减法" };
+      }
+      if (mode === "mul50") {
+        const a = randInt(2, 9), b = randInt(2, Math.floor(50 / a));
+        return { expr: `${a} × ${b} = ?`, ans: a * b, tag: "50内乘法" };
+      }
+      if (mode === "div50") {
+        const b = randInt(2, 9), c = randInt(2, Math.floor(50 / b));
+        return { expr: `${b * c} ÷ ${b} = ?`, ans: c, tag: "50内除法" };
+      }
+      if (mode === "add100") {
+        const a = randInt(10, 80), b = randInt(1, 100 - a);
+        return { expr: `${a} + ${b} = ?`, ans: a + b, tag: "100内加法" };
+      }
+      if (mode === "sub100") {
+        const a = randInt(25, 100), b = randInt(1, a);
+        return { expr: `${a} - ${b} = ?`, ans: a - b, tag: "100内减法" };
+      }
+      if (mode === "mul100") {
+        const a = randInt(2, 12), b = randInt(2, Math.floor(100 / a));
+        return { expr: `${a} × ${b} = ?`, ans: a * b, tag: "100内乘法" };
+      }
+      if (mode === "div100") {
+        const b = randInt(2, 10), c = randInt(2, Math.floor(100 / b));
+        return { expr: `${b * c} ÷ ${b} = ?`, ans: c, tag: "100内除法" };
+      }
+      const a = randInt(2, 9), b = randInt(2, 9), c = randInt(1, 15);
+      return { expr: `${a} × ${b} + ${c} = ?`, ans: a * b + c, tag: "复杂混合" };
     }
 
-    // ---------- Session & Timer ----------
-    let timerInterval = null, remainingSec = state.configuredSec, elapsedTickerSec = 0, nextQuestionTimer = null, isAdvancingQuestion = false;
-    function syncDialUI() {
-      const sec = state.sessionActive ? remainingSec : state.configuredSec;
-      document.getElementById("dialMinVal").textContent = String(Math.floor(sec/60)).padStart(2,"0");
-      document.getElementById("dialSecVal").textContent = String(sec%60).padStart(2,"0");
-      const hd = document.getElementById("hdrTimeDisplay");
-      hd.textContent = state.sessionActive ? (state.configuredSec > 0 ? fmtSec(remainingSec) : `已用 ${fmtSec(elapsedTickerSec)}`) : (state.configuredSec > 0 ? fmtSec(state.configuredSec) : "自由");
-      hd.className = (state.sessionActive && state.configuredSec > 0 && remainingSec <= 15) ? "time-readout urgent" : "time-readout";
-    }
-    function adjustConfiguredSeconds(delta) {
-      if (state.sessionActive) return;
-      state.configuredSec = Math.max(0, Math.min(3600, state.configuredSec + delta));
-      remainingSec = state.configuredSec;
-      saveAll(); syncDialUI();
-    }
-    function applyLockState() {
-      const locked = state.sessionActive;
-      document.querySelectorAll(".mode-btn, #diffSlider, #btnHdrTimeMinus, #btnHdrTimePlus, #btnDialMinMinus, #btnDialMinPlus, #btnDialSecMinus, #btnDialSecPlus, [data-preset-sec], #btnStartWrongExam").forEach(el => el.disabled = locked);
-      document.getElementById("btnHdrStart").disabled = locked;
-      document.getElementById("btnHdrStop").disabled = !locked;
-      document.getElementById("lockBanner").classList.toggle("active", locked);
-    }
-    function applyCollapseState() {
-      document.getElementById("collapsibleZone").classList.toggle("collapsed", state.collapsed);
-      document.getElementById("btnCollapseAll").textContent = state.collapsed ? "展开" : "折叠";
+    // ---------- UI & Timer ----------
+    let timerId = null;
+    function nextQuestion() {
+      state.current = makeQuestion();
+      state.answerInput = "";
+      document.getElementById("qTag").textContent = state.current.tag;
+      document.getElementById("qExpr").textContent = state.current.expr;
+      const box = document.getElementById("ansBox");
+      box.textContent = "";
+      box.className = "ans-box";
     }
 
-    function commitSessionRecord(reason = "停止计入统计") {
-      if (state.sessionDone <= 0 && state.questionHistory.length === 0) return null;
-      const elapsedSec = state.configuredSec > 0 ? Math.max(1, state.configuredSec - remainingSec) : Math.max(1, elapsedTickerSec);
-      const totalQ = Math.max(state.sessionDone, state.questionHistory.length);
-      const scoreInfo = calcAvgDeductionScore(totalQ, state.sessionErrCount);
-      const rec = {
-        id: "r_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        date: todayStr(), ts: Date.now(),
-        mode: isWrongSession ? "wrong_check" : state.mode,
-        modeLabel: `${isWrongSession ? "错题检测" : (MODE_LABELS[state.mode] || state.mode)} (难度${state.difficulty})`,
-        total: totalQ, okCount: state.sessionOk, errCount: state.sessionErrCount,
-        errorRate: scoreInfo.errorRate, score: scoreInfo.score, avgDeduction: scoreInfo.avgDeduction,
-        durationSec: elapsedSec, sessionType: reason,
-        questions: state.questionHistory.slice()
-      };
-      state.records.unshift(rec);
-      state.sessionDone = 0; state.sessionOk = 0; state.sessionErrCount = 0; state.questionHistory = [];
-      elapsedTickerSec = 0;
-      updateStats();
-      saveAll(true);
-      return rec;
-    }
-
-    function startPracticeSession(wrongMode = false) {
-      playKeySound("ok");
-      if (nextQuestionTimer) clearTimeout(nextQuestionTimer);
-      isAdvancingQuestion = false;
-      if (wrongMode) {
-        const due = getDueWrongItems();
-        const active = state.wrongBank.filter(w => !w.fullyRemembered && !w.mastered);
-        wrongQueue = (due.length ? due : active).slice();
-        wrongQueueIdx = 0;
-        if (!wrongQueue.length) { alert("当前没有需要检测的错题"); return; }
-        isWrongSession = true;
-      } else { isWrongSession = false; wrongQueue = []; wrongQueueIdx = 0; }
-
-      state.sessionActive = true; state.collapsed = true;
-      state.sessionDone = 0; state.sessionOk = 0; state.sessionErrCount = 0; state.questionHistory = [];
-      elapsedTickerSec = 0; remainingSec = state.configuredSec;
-      applyCollapseState(); applyLockState(); updateStats(); syncDialUI();
-      if (timerInterval) clearInterval(timerInterval);
-      nextQuestion();
-      timerInterval = setInterval(() => {
-        elapsedTickerSec++;
-        if (state.configuredSec > 0) {
-          remainingSec--; syncDialUI();
-          if (remainingSec <= 0) finishSession("定时到期自动归档");
-        } else syncDialUI();
-      }, 1000);
-    }
-
-    function finishSession(reason = "手动停止计入统计") {
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-      if (nextQuestionTimer) { clearTimeout(nextQuestionTimer); nextQuestionTimer = null; }
-      isAdvancingQuestion = false;
-      const rec = commitSessionRecord(reason);
-      state.sessionActive = false; isWrongSession = false; wrongQueue = []; wrongQueueIdx = 0;
-      remainingSec = state.configuredSec; state.collapsed = false;
-      applyCollapseState(); applyLockState(); syncDialUI();
-      if (rec) openBigScoreModal(rec);
-    }
-
-    function openBigScoreModal(rec) {
-      document.getElementById("modalTitle").textContent = "本次练习成绩单";
-      document.getElementById("modalBody").innerHTML = `
-        <div class="big-score-hero">
-          <div style="font-size:13px;font-weight:700;color:#0f766e;">100分制均扣最终得分</div>
-          <div class="big-score-num">${rec.score.toFixed(1)} <span style="font-size:22px;">分</span></div>
-          <div style="font-size:13px;color:#134e4a;font-weight:600;margin-top:6px;">
-            共做 ${rec.total} 题 · 答错 ${rec.errCount} 次 · 用时 ${fmtSec(rec.durationSec)}
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button class="btn-ghost" id="btnBigClose">关闭</button>
-          <button class="btn-primary" id="btnBigStats">查看统计图表与逐题过程</button>
-        </div>
-      `;
-      document.getElementById("modal").classList.add("open");
-      document.getElementById("btnBigClose").onclick = () => document.getElementById("modal").classList.remove("open");
-      document.getElementById("btnBigStats").onclick = () => openStatsModal();
-    }
-
-    // ---------- Requirement 1 & 3: Full Per-Question Process + Any-Error Wrong Bank ----------
     function updateStats() {
-      const sc = calcAvgDeductionScore(state.sessionDone, state.sessionErrCount);
+      const { score } = calcAvgDeductionScore(state.sessionDone, state.sessionErrCount);
       document.getElementById("doneNum").textContent = state.sessionDone;
       document.getElementById("wrongNum").textContent = state.sessionErrCount;
       document.getElementById("streakNum").textContent = state.streak;
-      document.getElementById("liveScoreText").textContent = `${sc.score.toFixed(1)} 分`;
-      document.getElementById("qCardScore").textContent = `${sc.score.toFixed(1)} 分`;
-      document.getElementById("hdrScore").textContent = sc.score.toFixed(1);
-    }
-
-    function recordWrongInBank(qObj, hadAnyError = true) {
-      if (!hadAnyError) return;
-      const expr = (qObj.sourceExpr || qObj.text).replace(" = ?", "");
-      const now = Date.now();
-      let idx = state.wrongBank.findIndex(w => w.expr === expr);
-      if (idx === -1) {
-        state.wrongBank.unshift({
-          expr, ans: qObj.ans, hint: qObj.hint, mode: qObj.mode || state.mode,
-          stage: 0, nextReviewAt: now + 7 * DAY_MS, wrongCount: 1,
-          fullyRemembered: false, mastered: false, lastWrongAt: now
-        });
+      document.getElementById("liveScoreText").textContent = `${score.toFixed(1)} 分`;
+      document.getElementById("hdrScore").textContent = score.toFixed(1);
+      document.getElementById("qCardScore").textContent = `${score.toFixed(1)} 分`;
+      const disp = document.getElementById("hdrTimeDisplay");
+      if (state.configuredSec === 0) {
+        disp.textContent = "自由 " + fmtSec(state.elapsedSec);
+        disp.classList.remove("urgent");
       } else {
-        const item = state.wrongBank[idx];
-        item.wrongCount = (item.wrongCount || 1) + 1;
-        item.stage = 0;
-        item.nextReviewAt = now + 7 * DAY_MS;
-        item.fullyRemembered = false;
-        item.mastered = false;
-        item.lastWrongAt = now;
+        disp.textContent = fmtSec(state.remainingSec);
+        disp.classList.toggle("urgent", state.sessionActive && state.remainingSec <= 5);
       }
-      saveAll(true);
+      document.getElementById("dialMinVal").textContent = String(Math.floor(state.configuredSec / 60)).padStart(2, "0");
+      document.getElementById("dialSecVal").textContent = String(state.configuredSec % 60).padStart(2, "0");
     }
 
-    function handleCorrectOnWrongItem(expr) {
-      const idx = state.wrongBank.findIndex(w => w.expr === expr);
-      if (idx === -1) return null;
-      const item = state.wrongBank[idx];
-      const now = Date.now();
-      if ((item.stage || 0) >= 1) {
-        item.fullyRemembered = true; item.mastered = true;
-        saveAll(true);
-        return "一个月复测答对，已标注为“完全记住了”";
-      } else {
-        item.stage = 1; item.nextReviewAt = now + 30 * DAY_MS;
-        saveAll(true);
-        return "已更正，已进入记忆曲线（1周后/1个月后再测）";
-      }
-    }
-
-    function finalizeQuestionProcess(expr, expectedAns, finalUserAns, isCorrect) {
-      const now = Date.now();
-      const durationMs = Math.max(100, now - state.currentStartedMs);
-      const hadError = state.currentAttempts.some(a => !a.isCorrect);
-      state.questionHistory.push({
-        index: state.questionHistory.length + 1,
-        expr,
-        expectedAns,
-        finalUserAns,
-        isCorrect,
-        hadError,
-        correctedAfterError: isCorrect && hadError,
-        attempts: state.currentAttempts.slice(),
-        startedAt: fmtTimeOnly(state.currentStartedMs),
-        finishedAt: fmtTimeOnly(now),
-        durationSec: Number((durationMs / 1000).toFixed(1)),
-        mode: MODE_LABELS[state.mode] || state.mode,
-        difficulty: state.difficulty
-      });
-      // Save immediately after every question so cloud/local never loses a single question
-      saveAll(true);
-    }
-
-    function submitAns() {
-      if (isAdvancingQuestion) return;
-      const box = document.getElementById("ansBox");
-      const fb = document.getElementById("feedback");
-      if (!box.textContent || box.textContent === "-") return;
-      const val = Number(box.textContent);
-      const now = Date.now();
-      const isRight = val === state.current.ans;
-      const expr = (state.current.sourceExpr || state.current.text).replace(" = ?", "");
-
-      state.currentAttempts.push({
-        seq: state.currentAttempts.length + 1,
-        val,
-        isCorrect: isRight,
-        at: fmtTimeOnly(now),
-        elapsedSec: Number(((now - state.currentStartedMs) / 1000).toFixed(1))
-      });
-      state.tries++;
-
-      if (isRight) {
-        beep(true);
-        const hadError = state.currentAttempts.some(a => !a.isCorrect);
-        if (!hadError) {
-          state.sessionDone++; state.sessionOk++; state.streak++;
-        } else {
-          state.sessionDone++; state.streak = 0;
-          // Requirement 3: even if corrected after 1st/2nd error, record into wrong bank!
-          recordWrongInBank(state.current, true);
-        }
-        finalizeQuestionProcess(expr, state.current.ans, val, true);
-        updateStats();
-
-        let memNote = "";
-        if (state.wrongBank.some(w => w.expr === expr)) {
-          memNote = handleCorrectOnWrongItem(expr) || "";
-        }
-        box.className = "ans-box ok";
-        fb.className = "feedback ok";
-        fb.textContent = hadError
-          ? `更正答对了！已计入错题库观察（${memNote || state.current.hint}）`
-          : `真棒！一次答对（${state.current.hint}）`;
-
-        if (isWrongSession && wrongQueueIdx >= wrongQueue.length) {
-          setTimeout(() => finishSession("错题检测完成并计入统计"), 700);
-          return;
-        }
-        isAdvancingQuestion = true;
-        nextQuestionTimer = setTimeout(() => { isAdvancingQuestion = false; nextQuestion(); }, 650);
-      } else {
-        beep(false);
-        state.streak = 0;
-        state.sessionErrCount++;
-        // Requirement 3: record into wrong bank on ANY error
-        recordWrongInBank(state.current, true);
-        updateStats();
-        box.className = "ans-box err";
-        fb.className = "feedback err";
-
-        if (state.tries < 2) {
-          fb.textContent = `第 ${state.tries} 次未答对，已记录过程，再试一次～`;
-          setTimeout(() => { box.textContent = ""; box.className = "ans-box"; }, 380);
-        } else {
-          state.sessionDone++;
-          finalizeQuestionProcess(expr, state.current.ans, val, false);
-          updateStats();
-          fb.textContent = `正确答案是 ${state.current.ans}（已完整记录答题过程并加入错题库）`;
-          if (isWrongSession && wrongQueueIdx >= wrongQueue.length) {
-            setTimeout(() => finishSession("错题检测完成并计入统计"), 1000);
-            return;
-          }
-          isAdvancingQuestion = true;
-          nextQuestionTimer = setTimeout(() => { isAdvancingQuestion = false; nextQuestion(); }, 1050);
-        }
-      }
-    }
-
-    function nextQuestion() {
-      const q = genOne(state.mode, state.difficulty);
-      if (!q) { finishSession("错题检测完成并计入统计"); return; }
-      state.current = q;
-      state.tries = 0;
-      state.currentStartedMs = Date.now();
-      state.currentAttempts = [];
-      document.getElementById("qTag").textContent = q.tag;
-      document.getElementById("qExpr").textContent = q.text;
-      const box = document.getElementById("ansBox"); box.textContent = ""; box.className = "ans-box";
-      const fb = document.getElementById("feedback"); fb.textContent = "请输入答案后点“确定”"; fb.className = "feedback";
-    }
-
-    // ---------- Requirement 4: Native SVG Charts ----------
-    function renderScoreTrendSvg(records) {
-      const list = records.slice(0, 12).reverse();
-      if (!list.length) return `<div style="color:var(--muted);font-size:12px;padding:24px 0;text-align:center;">暂无趋势数据</div>`;
-      const w = 340, h = 140, pad = 26;
-      const pts = list.map((r, i) => {
-        const x = pad + (list.length === 1 ? (w - pad*2)/2 : (i / (list.length - 1)) * (w - pad*2));
-        const y = h - pad - ((r.score || 0) / 100) * (h - pad*2);
-        return { x, y, score: r.score, date: r.date.slice(5) };
-      });
-      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      const circles = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#0f766e"><title>${p.date}: ${p.score}分</title></circle>`).join("");
-      return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
-        <line x1="${pad}" y1="${h-pad}" x2="${w-8}" y2="${h-pad}" stroke="#cbd5e1" stroke-width="1"/>
-        <line x1="${pad}" y1="${pad-10}" x2="${pad}" y2="${h-pad}" stroke="#cbd5e1" stroke-width="1"/>
-        <text x="4" y="${pad-4}" font-size="9" fill="#64748b">100</text>
-        <text x="6" y="${h-pad}" font-size="9" fill="#64748b">0</text>
-        <polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="${poly}"/>
-        ${circles}
-      </svg>`;
-    }
-
-    function renderModeAccuracySvg(records) {
-      const map = new Map();
-      records.forEach(r => {
-        (r.questions || []).forEach(q => {
-          const k = q.mode || "其他";
-          const cur = map.get(k) || { total: 0, ok: 0 };
-          cur.total++;
-          if (q.isCorrect && !q.hadError) cur.ok++;
-          map.set(k, cur);
-        });
-      });
-      const entries = Array.from(map.entries()).slice(0, 6);
-      if (!entries.length) return `<div style="color:var(--muted);font-size:12px;padding:24px 0;text-align:center;">暂无题型数据</div>`;
-      const bars = entries.map(([label, v]) => {
-        const rate = Math.round((v.ok / Math.max(1, v.total)) * 100);
-        return `<div style="margin-bottom:6px;">
-          <div style="display:flex;justify-content:space-between;font-size:11px;"><span>${label}</span><strong>${rate}% (${v.ok}/${v.total})</strong></div>
-          <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:2px;">
-            <div style="width:${rate}%;height:100%;background:${rate>=80?'#0f766e':'#d97706'};"></div>
-          </div>
-        </div>`;
-      }).join("");
-      return `<div>${bars}</div>`;
-    }
-
-    // ---------- Stats Modal (No 40-item cap, Full Process Log + Charts) ----------
-    let currentStatTab = "all";
-    function filterRecords(tab) {
-      const today = todayStr();
-      if (tab === "day") return state.records.filter(r => r.date === today);
-      if (tab === "week") return state.records.filter(r => r.ts >= Date.now() - 7 * DAY_MS);
-      if (tab === "month") return state.records.filter(r => r.date.startsWith(today.slice(0, 7)));
-      return state.records;
-    }
-
-    function openStatsModal() {
-      document.getElementById("modalTitle").textContent = "统计图表 · 全量逐题答题过程";
-      const rows = filterRecords(currentStatTab);
-      const totalQ = rows.reduce((s, r) => s + r.total, 0);
-      const totalErr = rows.reduce((s, r) => s + r.errCount, 0);
-      const totalSec = rows.reduce((s, r) => s + r.durationSec, 0);
-      const sc = calcAvgDeductionScore(totalQ, totalErr);
-
-      const flatQs = [];
-      rows.forEach(r => (r.questions || []).forEach(q => flatQs.push({ ...q, date: r.date, sessionLabel: r.modeLabel })));
-
-      const qRowsHtml = flatQs.length ? flatQs.map((q, i) => {
-        const attemptsHtml = (q.attempts || []).map(a =>
-          `<span class="attempt-chip ${a.isCorrect ? "ok" : "err"}">#${a.seq} ${a.val} (${a.at}, ${a.elapsedSec}s)</span>`
-        ).join("");
-        const statusBadge = !q.isCorrect
-          ? `<span class="pill-err">错误</span>`
-          : (q.hadError ? `<span class="pill-corr">错后更正</span>` : `<span class="pill-ok">一次对</span>`);
-        const rowCls = !q.isCorrect ? "row-err" : (q.hadError ? "row-corr" : "row-ok");
-        return `<tr class="${rowCls}">
-          <td>${i + 1}</td>
-          <td>${q.date || ""}</td>
-          <td><strong>${q.expr}</strong><br><span style="font-size:11px;color:var(--muted);">答案: ${q.expectedAns} · 耗时 ${q.durationSec || 0}s</span></td>
-          <td>${statusBadge}</td>
-          <td class="attempt-log">${attemptsHtml || `最终: ${q.finalUserAns}`}</td>
-        </tr>`;
-      }).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">暂无逐题记录</td></tr>`;
-
-      document.getElementById("modalBody").innerHTML = `
-        <div class="tabs">
-          <button class="chip ${currentStatTab==="all"?"selected":""}" data-stab="all">全部记录</button>
-          <button class="chip ${currentStatTab==="day"?"selected":""}" data-stab="day">今日</button>
-          <button class="chip ${currentStatTab==="week"?"selected":""}" data-stab="week">近7天</button>
-          <button class="chip ${currentStatTab==="month"?"selected":""}" data-stab="month">本月</button>
-        </div>
-        <div class="stat-summary">
-          <div class="stat-card"><div class="k">均扣得分</div><div class="v">${sc.score} 分</div></div>
-          <div class="stat-card"><div class="k">累计题量</div><div class="v">${totalQ} 题</div></div>
-          <div class="stat-card"><div class="k">累计错次</div><div class="v">${totalErr} 次</div></div>
-          <div class="stat-card"><div class="k">累计用时</div><div class="v">${fmtSec(totalSec)}</div></div>
-        </div>
-        <div class="charts-grid">
-          <div class="chart-box"><div class="chart-title">近期得分趋势（SVG）</div>${renderScoreTrendSvg(rows)}</div>
-          <div class="chart-box"><div class="chart-title">各题型一次正确率</div>${renderModeAccuracySvg(rows)}</div>
-        </div>
-        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">全量逐题答题过程（共 ${flatQs.length} 题，不截断，含每次尝试时间与对错）</div>
-        <table>
-          <thead><tr><th>#</th><th>日期</th><th>题目/耗时</th><th>结果</th><th>每次答题过程</th></tr></thead>
-          <tbody>${qRowsHtml}</tbody>
-        </table>
-      `;
-      document.querySelectorAll("[data-stab]").forEach(b => {
-        b.onclick = () => { currentStatTab = b.dataset.stab; openStatsModal(); };
-      });
-      document.getElementById("modal").classList.add("open");
-    }
-
-    // ---------- Wrong Bank Modal (100% Full List, Filterable) ----------
-    let wrongFilter = "all";
-    function getDueWrongItems() {
-      const now = Date.now();
-      return state.wrongBank.filter(w => !w.fullyRemembered && !w.mastered && w.nextReviewAt <= now);
-    }
     function refreshWrongBadges() {
-      const active = state.wrongBank.filter(w => !w.fullyRemembered && !w.mastered);
-      document.getElementById("dueWrongCount").textContent = `待测${getDueWrongItems().length}`;
+      const now = Date.now();
+      const active = state.wrongBank.filter(w => !w.mastered);
+      const due = active.filter(w => (w.nextReviewAt || 0) <= now).length;
+      document.getElementById("dueWrongCount").textContent = `待测${due}`;
       document.getElementById("totalWrongCount").textContent = `库${active.length}`;
     }
-    function openWrongModal() {
-      document.getElementById("modalTitle").textContent = `错题库全量清单（共 ${state.wrongBank.length} 条）`;
-      const now = Date.now();
-      const filtered = state.wrongBank.filter(w => {
-        const mem = Boolean(w.fullyRemembered || w.mastered);
-        if (wrongFilter === "due") return !mem && w.nextReviewAt <= now;
-        if (wrongFilter === "mem") return mem;
-        return true;
-      });
-      const listHtml = filtered.length ? filtered.map(w => {
-        const mem = Boolean(w.fullyRemembered || w.mastered);
-        const stageText = mem ? `<span class="pill-mem">完全记住了</span>` : ((w.stage || 0) === 0 ? `<span class="pill-err">1周检测</span>` : `<span class="pill-corr">1月检测</span>`);
-        return `<div class="wrong-item">
-          <div>
-            <div><strong>${w.expr} = ${w.ans}</strong> ${stageText}</div>
-            <div style="font-size:11px;color:var(--muted);">累计错 ${w.wrongCount || 1} 次 · ${w.hint || ""}</div>
-          </div>
-          <button class="chip" data-wexpr="${w.expr}">测此题</button>
-        </div>`;
-      }).join("") : `<div style="text-align:center;color:var(--muted);padding:16px;">该筛选条件下暂无错题</div>`;
 
-      document.getElementById("modalBody").innerHTML = `
-        <div class="notice">收录规则：只要在作答过程中出现过错误（含第1/2次做错后更正），都会完整进入错题库；1个月复测答对标“完全记住了”。</div>
-        <div class="tabs">
-          <button class="chip ${wrongFilter==="all"?"selected":""}" data-wf="all">全部 (${state.wrongBank.length})</button>
-          <button class="chip ${wrongFilter==="due"?"selected":""}" data-wf="due">待检测 (${getDueWrongItems().length})</button>
-          <button class="chip ${wrongFilter==="mem"?"selected":""}" data-wf="mem">已完全记住 (${state.wrongBank.filter(w=>w.fullyRemembered||w.mastered).length})</button>
-        </div>
-        ${listHtml}
-      `;
-      document.querySelectorAll("[data-wf]").forEach(b => b.onclick = () => { wrongFilter = b.dataset.wf; openWrongModal(); });
-      document.querySelectorAll("[data-wexpr]").forEach(btn => {
-        btn.onclick = () => {
-          const item = state.wrongBank.find(w => w.expr === btn.dataset.wexpr);
-          if (!item) return;
-          document.getElementById("modal").classList.remove("open");
-          wrongQueue = [item]; wrongQueueIdx = 0; isWrongSession = true; state.sessionActive = true; state.collapsed = true;
-          applyCollapseState(); applyLockState(); nextQuestion();
-        };
-      });
-      document.getElementById("modal").classList.add("open");
-    }
-
-    // ---------- Account & Cloud Sync Modal ----------
     function refreshAccountHeader() {
-      const el = document.getElementById("userStatusText");
-      const acc = state.syncConfig.accountId || (state.account && state.account.nickname) || "未登录";
-      el.textContent = state.syncConfig.token ? `账号：${acc} · 云同步已启用` : `本地模式 · ${acc}`;
-      setSyncPill(state.syncConfig.token ? (state.syncConfig.lastError ? "err" : "ok") : "", state.syncConfig.token ? (state.syncConfig.lastError ? "同步异常" : "云同步") : "本地模式");
-    }
-    function openAccountModal(msg = "") {
-      document.getElementById("modalTitle").textContent = "账号与云端同步配置";
-      const sc = state.syncConfig;
-      document.getElementById("modalBody").innerHTML = `
-        ${msg ? `<div class="notice">${msg}</div>` : `<div class="notice">配置 Cloudflare Pages Functions + KV/D1 接口后，每次做题与归档都会自动同步到云端，多设备不丢数据。</div>`}
-        <div class="form-row">
-          <label style="font-size:12px;font-weight:700;">同步接口地址（默认同域 /api/sync）</label>
-          <input class="input" id="inpSyncEp" value="${sc.endpoint || "/api/sync"}" />
-          <label style="font-size:12px;font-weight:700;">账号标识（如 child_zhang）</label>
-          <input class="input" id="inpSyncAcc" value="${sc.accountId || "default"}" />
-          <label style="font-size:12px;font-weight:700;">同步密钥（X-Sync-Token）</label>
-          <input class="input" type="password" id="inpSyncToken" value="${sc.token || ""}" placeholder="与服务端环境变量 SYNC_TOKEN 一致" />
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;">
-            <input type="checkbox" id="chkAutoSync" ${sc.autoSync ? "checked" : ""} /> 每次答题/归档后自动同步
-          </label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-primary" id="btnSaveSyncCfg">保存配置</button>
-            <button class="btn-warn" id="btnTestSyncNow">立即拉取并合并同步</button>
-          </div>
-          <div style="font-size:11px;color:var(--muted);">最近同步：${sc.lastSyncAt || "未同步"} · 待发队列：${getQueue().length} 条 ${sc.lastError ? "· 错误：" + sc.lastError : ""}</div>
-        </div>
-      `;
-      document.getElementById("btnSaveSyncCfg").onclick = () => {
-        state.syncConfig.endpoint = (document.getElementById("inpSyncEp").value || "/api/sync").trim();
-        state.syncConfig.accountId = (document.getElementById("inpSyncAcc").value || "default").trim();
-        state.syncConfig.token = (document.getElementById("inpSyncToken").value || "").trim();
-        state.syncConfig.autoSync = document.getElementById("chkAutoSync").checked;
-        state.account = { nickname: state.syncConfig.accountId, loginType: "云同步账号" };
-        saveAll(false);
-        openAccountModal("配置已保存。");
-      };
-      document.getElementById("btnTestSyncNow").onclick = () => syncNow(true);
-      document.getElementById("modal").classList.add("open");
+      const acc = state.syncConfig.accountId || "default";
+      document.getElementById("userStatusText").textContent =
+        state.syncConfig.token ? `云端账号：${acc} · ${state.syncConfig.lastSyncAt ? "上次同步 " + state.syncConfig.lastSyncAt : "待同步"}` : "本地模式 · 未登录";
+      if (!state.syncConfig.token) setSyncPill("", "本地模式");
+      else if (state.syncConfig.lastError) setSyncPill("err", "同步失败");
+      else if (state.syncConfig.lastSyncAt) setSyncPill("ok", "已同步");
     }
 
-    // ---------- UI Bindings ----------
-    function renderSubOpts() {
-      const box = document.getElementById("subOpts");
-      if (state.mode === "mul") {
-        const chips = [2,3,4,5,6,7,8,9].map(n => `<button class="chip ${state.mulSet.has(n)?"selected":""}" data-m="${n}">${n}的乘法</button>`).join("");
-        box.innerHTML = `<div class="mult-chips">${chips}</div>`;
-        box.querySelectorAll("[data-m]").forEach(el => el.onclick = () => {
-          const v = Number(el.dataset.m);
-          if (state.mulSet.has(v) && state.mulSet.size > 1) state.mulSet.delete(v); else state.mulSet.add(v);
-          saveAll(false); renderSubOpts(); nextQuestion();
+    function startSession() {
+      if (state.sessionActive) return;
+      state.sessionActive = true;
+      state.sessionDone = 0; state.sessionOk = 0; state.sessionErrCount = 0;
+      state.streak = 0; state.elapsedSec = 0; state.questionHistory = [];
+      state.remainingSec = state.configuredSec > 0 ? state.configuredSec : 0;
+      state.sessionStartMs = Date.now();
+      resetTimerSoundGuard();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+      document.getElementById("btnHdrStart").disabled = true;
+      document.getElementById("btnHdrStop").disabled = false;
+      document.getElementById("lockBanner").classList.add("active");
+      document.getElementById("feedback").textContent = "开始作答！";
+      nextQuestion();
+      updateStats();
+
+      timerId = setInterval(() => {
+        if (!state.sessionActive) return;
+        if (state.configuredSec > 0) {
+          state.remainingSec = Math.max(0, state.remainingSec - 1);
+          onTimerTickAudio({ isCountdown: true, secondsLeft: state.remainingSec, threshold: 5 });
+          updateStats();
+          if (state.remainingSec <= 0) stopSession("时间到");
+        } else {
+          state.elapsedSec += 1;
+          onTimerTickAudio({ isCountdown: false, secondsLeft: state.elapsedSec, threshold: 5 });
+          updateStats();
+        }
+      }, 1000);
+    }
+
+    function stopSession(reason = "已停止") {
+      if (!state.sessionActive) return;
+      state.sessionActive = false;
+      clearInterval(timerId); timerId = null;
+      resetTimerSoundGuard();
+      document.getElementById("btnHdrStart").disabled = false;
+      document.getElementById("btnHdrStop").disabled = true;
+      document.getElementById("lockBanner").classList.remove("active");
+      const { score } = calcAvgDeductionScore(state.sessionDone, state.sessionErrCount);
+      if (state.sessionDone > 0) {
+        state.records.unshift({
+          id: "rec_" + Date.now(), ts: Date.now(), mode: state.mode,
+          total: state.sessionDone, ok: state.sessionOk, errCount: state.sessionErrCount, score
         });
+        state.records = state.records.slice(0, 200);
+        saveAll(true);
+      }
+      document.getElementById("feedback").textContent = `${reason}：共做 ${state.sessionDone} 题，得分 ${score.toFixed(1)} 分`;
+      updateStats();
+    }
+
+    function recordWrong(q) {
+      const existing = state.wrongBank.find(w => w.expr === q.expr);
+      if (existing) {
+        existing.wrongCount = (existing.wrongCount || 1) + 1;
+        existing.mastered = false;
+        existing.nextReviewAt = Date.now() + DAY_MS;
       } else {
-        box.innerHTML = `<span>当前专项：<strong>${MODE_LABELS[state.mode]}</strong> · 难度 <strong>${state.difficulty}</strong>/10</span>`;
+        state.wrongBank.push({ expr: q.expr, ans: q.ans, hint: q.hint || "", wrongCount: 1, mastered: false, nextReviewAt: Date.now() + DAY_MS });
       }
     }
 
-    document.getElementById("btnCollapseAll").onclick = () => { state.collapsed = !state.collapsed; applyCollapseState(); saveAll(false); };
-    document.getElementById("btnHdrStart").onclick = () => startPracticeSession(false);
-    document.getElementById("btnHdrStop").onclick = () => finishSession("手动停止计入统计");
-    document.getElementById("btnBannerStop").onclick = () => finishSession("手动停止计入统计");
-    document.getElementById("btnStartWrongExam").onclick = () => startPracticeSession(true);
-    document.getElementById("btnSyncNow").onclick = () => syncNow(true);
-    document.getElementById("btnStats").onclick = () => openStatsModal();
-    document.getElementById("btnWrong").onclick = () => openWrongModal();
-    document.getElementById("btnAccount").onclick = () => openAccountModal();
-    document.getElementById("btnTable").onclick = () => {
-      document.getElementById("modalTitle").textContent = "九九乘法口诀表";
-      let cells = [];
-      for (let i=1;i<=9;i++) for (let j=i;j<=9;j++) cells.push(`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center;font-size:12px;font-weight:600;">${toKoujue(i,j)} (${i*j})</div>`);
-      document.getElementById("modalBody").innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${cells.join("")}</div>`;
+    function submitAnswer() {
+      if (!state.current) return;
+      const val = Number(state.answerInput);
+      const box = document.getElementById("ansBox");
+      const fb = document.getElementById("feedback");
+      if (state.answerInput === "" || Number.isNaN(val)) return;
+
+      if (!state.sessionActive) startSession();
+      state.sessionDone += 1;
+
+      if (val === state.current.ans) {
+        state.sessionOk += 1; state.streak += 1;
+        playOkTone();
+        box.className = "ans-box ok";
+        fb.className = "feedback ok";
+        fb.textContent = state.current.hint ? `正确！口诀：${state.current.hint}` : "回答正确！";
+        const w = state.wrongBank.find(x => x.expr === state.current.expr);
+        if (w && state.wrongExamMode) w.mastered = true;
+      } else {
+        state.sessionErrCount += 1; state.streak = 0;
+        playErrTone();
+        recordWrong(state.current);
+        box.className = "ans-box err";
+        fb.className = "feedback err";
+        fb.textContent = `不对，正确答案是 ${state.current.ans}${state.current.hint ? "（" + state.current.hint + "）" : ""}`;
+      }
+      saveAll(false);
+      updateStats();
+      setTimeout(() => { if (state.sessionActive || state.current) nextQuestion(); }, 420);
+    }
+
+    // ---------- Modals ----------
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
       document.getElementById("modal").classList.add("open");
-    };
-    document.getElementById("modalClose").onclick = () => document.getElementById("modal").classList.remove("open");
-    document.getElementById("modal").onclick = e => { if (e.target.id === "modal") e.currentTarget.classList.remove("open"); };
+    }
+    function openAccountModal(msg = "") {
+      openModal("账号与云同步", `
+        ${msg ? `<div class="notice">${msg}</div>` : ""}
+        <div class="form-row">
+          <input class="input" id="syncEndpoint" value="${state.syncConfig.endpoint}" placeholder="同步接口（默认 /api/sync）" />
+          <input class="input" id="syncAccountId" value="${state.syncConfig.accountId}" placeholder="账号标识" />
+          <input class="input" id="syncToken" type="password" value="${state.syncConfig.token}" placeholder="云端密钥 Token" />
+          <button class="btn-primary" id="btnSaveSyncConfig">保存并立即同步</button>
+        </div>
+      `);
+      document.getElementById("btnSaveSyncConfig").onclick = () => {
+        state.syncConfig.endpoint = document.getElementById("syncEndpoint").value.trim() || "/api/sync";
+        state.syncConfig.accountId = document.getElementById("syncAccountId").value.trim() || "default";
+        state.syncConfig.token = document.getElementById("syncToken").value.trim();
+        saveAll(false);
+        document.getElementById("modal").classList.remove("open");
+        syncNow(true);
+      };
+    }
 
-    document.getElementById("btnHdrTimeMinus").onclick = () => adjustConfiguredSeconds(-60);
-    document.getElementById("btnHdrTimePlus").onclick = () => adjustConfiguredSeconds(60);
-    document.getElementById("btnDialMinMinus").onclick = () => adjustConfiguredSeconds(-60);
-    document.getElementById("btnDialMinPlus").onclick = () => adjustConfiguredSeconds(60);
-    document.getElementById("btnDialSecMinus").onclick = () => adjustConfiguredSeconds(-10);
-    document.getElementById("btnDialSecPlus").onclick = () => adjustConfiguredSeconds(10);
-    document.querySelectorAll("[data-preset-sec]").forEach(b => b.onclick = () => {
-      if (state.sessionActive) return;
-      state.configuredSec = Number(b.dataset.presetSec) || 0; remainingSec = state.configuredSec; saveAll(false); syncDialUI();
+    // ---------- Bindings ----------
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (state.sessionActive) return;
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        state.wrongExamMode = false;
+        nextQuestion();
+      };
     });
 
-    document.querySelectorAll(".mode-btn").forEach(btn => btn.onclick = () => {
-      if (state.sessionActive) return;
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); state.mode = btn.dataset.mode; renderSubOpts(); nextQuestion();
-    });
-    document.getElementById("diffSlider").oninput = e => {
-      if (state.sessionActive) return;
-      state.difficulty = Number(e.target.value);
+    const diffSlider = document.getElementById("diffSlider");
+    diffSlider.oninput = () => {
+      state.difficulty = Number(diffSlider.value);
       document.getElementById("diffBadge").textContent = `难度 ${state.difficulty}`;
       document.getElementById("diffDesc").textContent = DIFF_DESCS[state.difficulty] || "";
       saveAll(false);
     };
-    document.getElementById("volumeSlider").oninput = e => { state.volumePct = Number(e.target.value); document.getElementById("volumeLabel").textContent = `${state.volumePct}%`; saveAll(false); };
-    document.getElementById("soundToggle").onclick = function(){ state.sound = !state.sound; this.textContent = state.sound?"开":"关"; saveAll(false); };
-    document.getElementById("keySoundToggle").onclick = function(){ state.keySound = !state.keySound; this.textContent = state.keySound?"开":"关"; saveAll(false); };
-    document.getElementById("tickSoundToggle").onclick = function(){ state.tickSound = !state.tickSound; this.textContent = state.tickSound?"开":"关"; saveAll(false); };
 
-    document.getElementById("keypad").querySelectorAll(".key").forEach(btn => btn.onclick = () => {
-      if (isAdvancingQuestion) return;
-      const k = btn.dataset.k, box = document.getElementById("ansBox");
-      if (k === "clear") { playKeySound("clear"); box.textContent = ""; box.className = "ans-box"; }
-      else if (k === "back") { playKeySound("back"); box.textContent = box.textContent.slice(0,-1); box.className = "ans-box"; }
-      else if (k === "minus") { playKeySound("num"); box.textContent = box.textContent.startsWith("-") ? box.textContent.slice(1) : "-" + box.textContent; }
-      else if (k === "skip") { playKeySound("clear"); nextQuestion(); }
-      else if (k === "ok") { playKeySound("ok"); submitAns(); }
-      else if (box.textContent.length < 6) { playKeySound("num"); box.textContent += k; box.className = "ans-box"; }
+    const volSlider = document.getElementById("volumeSlider");
+    volSlider.oninput = () => {
+      state.volumePct = Number(volSlider.value);
+      document.getElementById("volumeLabel").textContent = `${state.volumePct}%`;
+      saveAll(false);
+    };
+
+    function bindToggle(id, prop) {
+      const el = document.getElementById(id);
+      const syncText = () => { el.textContent = state[prop] ? "开" : "关"; el.classList.toggle("selected", state[prop]); };
+      syncText();
+      el.onclick = () => { state[prop] = !state[prop]; syncText(); saveAll(false); };
+    }
+    bindToggle("keySoundToggle", "keySound");
+    bindToggle("tickSoundToggle", "tickSound");
+    bindToggle("soundToggle", "sound");
+
+    function adjustConfiguredSec(delta) {
+      if (state.sessionActive) return;
+      state.configuredSec = Math.max(0, Math.min(3600, state.configuredSec + delta));
+      state.remainingSec = state.configuredSec;
+      updateStats();
+      saveAll(false);
+    }
+    document.getElementById("btnHdrTimeMinus").onclick = () => adjustConfiguredSec(-30);
+    document.getElementById("btnHdrTimePlus").onclick = () => adjustConfiguredSec(30);
+    document.getElementById("btnDialMinMinus").onclick = () => adjustConfiguredSec(-60);
+    document.getElementById("btnDialMinPlus").onclick = () => adjustConfiguredSec(60);
+    document.getElementById("btnDialSecMinus").onclick = () => adjustConfiguredSec(-15);
+    document.getElementById("btnDialSecPlus").onclick = () => adjustConfiguredSec(15);
+    document.querySelectorAll("[data-preset-sec]").forEach(btn => {
+      btn.onclick = () => {
+        if (state.sessionActive) return;
+        state.configuredSec = Number(btn.dataset.presetSec);
+        state.remainingSec = state.configuredSec;
+        updateStats();
+        saveAll(false);
+      };
     });
 
-    window.addEventListener("keydown", e => {
-      if (document.getElementById("modal").classList.contains("open") || isAdvancingQuestion) return;
+    document.getElementById("btnHdrStart").onclick = startSession;
+    document.getElementById("btnHdrStop").onclick = () => stopSession("已手动停止");
+    document.getElementById("btnBannerStop").onclick = () => stopSession("已手动停止");
+    document.getElementById("btnSyncNow").onclick = () => syncNow(true);
+    document.getElementById("btnAccount").onclick = () => openAccountModal("");
+    document.getElementById("btnStartWrongExam").onclick = () => { state.wrongExamMode = true; startSession(); };
+    document.getElementById("btnCollapseAll").onclick = () => {
+      state.collapsed = !state.collapsed;
+      document.getElementById("collapsibleZone").classList.toggle("collapsed", state.collapsed);
+      document.getElementById("btnCollapseAll").textContent = state.collapsed ? "展开" : "折叠";
+    };
+
+    document.getElementById("btnStats").onclick = () => {
+      const rows = state.records.slice(0, 30).map(r =>
+        `<tr><td>${new Date(r.ts).toLocaleString()}</td><td>${MODE_LABELS[r.mode] || r.mode}</td><td>${r.total}</td><td>${r.errCount}</td><td>${Number(r.score || 0).toFixed(1)}</td></tr>`
+      ).join("");
+      openModal("统计图表", `
+        <div class="stat-summary">
+          <div class="stat-card"><div class="k">累计场次</div><div class="v">${state.records.length}</div></div>
+          <div class="stat-card"><div class="k">错题总数</div><div class="v">${state.wrongBank.length}</div></div>
+          <div class="stat-card"><div class="k">当前难度</div><div class="v">${state.difficulty}</div></div>
+          <div class="stat-card"><div class="k">同步状态</div><div class="v">${state.syncConfig.token ? "已配" : "本地"}</div></div>
+        </div>
+        <table><thead><tr><th>时间</th><th>模式</th><th>题数</th><th>错次</th><th>得分</th></tr></thead><tbody>${rows || "<tr><td colspan='5'>暂无记录</td></tr>"}</tbody></table>
+      `);
+    };
+
+    document.getElementById("btnWrong").onclick = () => {
+      const items = state.wrongBank.map(w =>
+        `<div class="wrong-item"><span><strong>${w.expr}</strong>（答案：${w.ans}，错 ${w.wrongCount || 1} 次）</span><span>${w.mastered ? "已掌握" : "待巩固"}</span></div>`
+      ).join("");
+      openModal("错题库", items || "<div class='notice'>错题库为空</div>");
+    };
+
+    document.getElementById("btnTable").onclick = () => {
+      let html = "<table><tbody>";
+      for (let i = 1; i <= 9; i++) {
+        html += "<tr>";
+        for (let j = 1; j <= i; j++) html += `<td>${j}×${i}=${j*i}</td>`;
+        html += "</tr>";
+      }
+      html += "</tbody></table>";
+      openModal("九九乘法口诀表", html);
+    };
+
+    document.getElementById("keypad").onclick = (e) => {
+      const btn = e.target.closest("[data-k]");
+      if (!btn) return;
+      const k = btn.dataset.k;
+      playKeyTone();
+      if (k === "ok") return submitAnswer();
+      if (k === "clear") state.answerInput = "";
+      else if (k === "back") state.answerInput = state.answerInput.slice(0, -1);
+      else if (k === "minus") state.answerInput = state.answerInput.startsWith("-") ? state.answerInput.slice(1) : "-" + state.answerInput;
+      else if (k === "skip") { nextQuestion(); return; }
+      else if (state.answerInput.length < 6) state.answerInput += k;
       const box = document.getElementById("ansBox");
-      if (e.key >= "0" && e.key <= "9") { e.preventDefault(); playKeySound("num"); if (box.textContent.length < 6) { box.textContent += e.key; box.className = "ans-box"; } }
-      else if (e.key === "-") { e.preventDefault(); box.textContent = box.textContent.startsWith("-") ? box.textContent.slice(1) : "-" + box.textContent; }
-      else if (e.key === "Backspace") { e.preventDefault(); box.textContent = box.textContent.slice(0,-1); }
-      else if (e.key === "Enter") { e.preventDefault(); playKeySound("ok"); submitAns(); }
-    });
+      box.textContent = state.answerInput;
+      box.className = "ans-box";
+    };
 
-    refreshAccountHeader();
-    refreshWrongBadges();
-    document.getElementById("diffSlider").value = state.difficulty;
+    document.getElementById("modalClose").onclick = () => document.getElementById("modal").classList.remove("open");
+    document.getElementById("modal").onclick = (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) resetTimerSoundGuard(); });
+
+    // 初始化
+    diffSlider.value = state.difficulty;
     document.getElementById("diffBadge").textContent = `难度 ${state.difficulty}`;
     document.getElementById("diffDesc").textContent = DIFF_DESCS[state.difficulty] || "";
-    document.getElementById("volumeSlider").value = state.volumePct;
+    volSlider.value = state.volumePct;
     document.getElementById("volumeLabel").textContent = `${state.volumePct}%`;
-    applyCollapseState();
-    applyLockState();
-    renderSubOpts();
-    updateStats();
-    syncDialUI();
+    document.getElementById("collapsibleZone").classList.toggle("collapsed", state.collapsed);
+    document.getElementById("btnCollapseAll").textContent = state.collapsed ? "展开" : "折叠";
+    refreshAccountHeader();
+    refreshWrongBadges();
     nextQuestion();
-    if (state.syncConfig.token && state.syncConfig.autoSync) syncNow(false);
+    updateStats();
   </script>
 </body>
 </html>
