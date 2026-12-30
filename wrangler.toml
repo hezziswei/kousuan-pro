@@ -10,4 +10,4 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "kousuan_db"
-database_id = "你的_D1_DATABASE_ID"
+database_id = "bd90f637-2037-49c4-911c-86615ef7b7cd"
